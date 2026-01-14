@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNEMBA AI – Kanisa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    .chat-container {
+      max-width: 400px;
+      margin: 20px auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 90vh;
+    }
+    .header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px 10px 0 0;
+    }
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+    .bot, .user {
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 80%;
+    }
+    .bot {
+      background: #e8f5e9;
+      align-self: flex-start;
+    }
+    .user {
+      background: #c8e6c9;
+      align-self: flex-end;
+    }
+    .input-area {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-left: 5px;
+      padding: 10px 15px;
+      border: none;
+      background: #2e7d32;
+      color: white;
+      border-radius: 5px;
+    }
+    .avatar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5px;
+}
+
+.avatar img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: #fff;
+}
+
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="avatar">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="MNEMBA AI">
+  </div>
+  <div>🤖 MNEMBA AI – Kanisa</div>
+</div>
+  <div class="messages" id="messages">
+    <div class="bot">Karibu! Mimi ni MNEMBA AI, msaidizi wa kanisa. Uliza chochote.</div>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Andika ujumbe hapa...">
+    <button onclick="sendMessage()">Tuma</button>
+  </div>
+</div>
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim().toLowerCase();
+    if (message === "") return;
+
+    const messages = document.getElementById("messages");
+
+    // Ujumbe wa mtumiaji
+    const userDiv = document.createElement("div");
+    userDiv.className = "user";
+    userDiv.innerText = input.value;
+    messages.appendChild(userDiv);
+
+    input.value = "";
+
+    // Jibu la MNEMBA AI
+    let reply = "Samahani, bado najifunza. Tafadhali wasiliana na uongozi wa kanisa.";
+
+    if (message.includes("sala") || message.includes("ratiba")) {
+      reply = "Ratiba ya sala ni kila Jumatano saa 10:00 jioni. Karibu sana 🙏";
+    }
+    else if (message.includes("ibada")) {
+      reply = "Ibada kuu hufanyika kila Sabato kuanzia saa 3:00 asubuhi ⛪";
+    }
+    else if (message.includes("jina") || message.includes("wewe ni nani")) {
+      reply = "Mimi ni MNEMBA AI, msaidizi wa kidijitali wa kanisa lako 😊";
+    }
+    else if (message.includes("biblia") || message.includes("mstari")) {
+      reply = "“Bwana ndiye mchungaji wangu, sitapungukiwa na kitu.” Zaburi 23:1 📖";
+    }
+    else if (message.includes("mawasiliano") || message.includes("simu")) {
+      reply = "Kwa mawasiliano, tafadhali wasiliana na katibu wa kanisa au uongozi.";
+    }
+
+    const botDiv = document.createElement("div");
+    botDiv.className = "bot";
+    botDiv.innerText = reply;
+
+    setTimeout(() => {messages.appendChild(botDiv);
+messages.scrollTop = messages.scrollHeight;
+speak(reply);
+    }, 600);
+  }
+</script><script>
+  function speak(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("Kifaa chako hakitumii sauti ya AI");
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "sw-TZ"; // Kiswahili (Tanzania)
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    speechSynthesis.speak(utterance);
+  }
+</script>
+
+</body>
+</html>
